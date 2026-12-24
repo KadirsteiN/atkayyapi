@@ -2,13 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { Plus, Minus } from "lucide-react";
 import type { DepartmentItem } from "@/types/content";
 import { ArchitecturalFallback, getDepartmentVariant } from "@/components/shared/ArchitecturalFallback";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface FlowingMenuProps {
   items: DepartmentItem[];
@@ -118,52 +114,6 @@ function FlowingMenuRow({
     );
   }, []);
 
-  useGSAP(
-    () => {
-      const row = rowRef.current;
-      const overlay = overlayRef.current;
-      const inner = innerRef.current;
-      if (!row || !overlay || !inner) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(overlay, { yPercent: -101 });
-        gsap.set(inner, { yPercent: 101 });
-      });
-
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        const trigger = ScrollTrigger.create({
-          trigger: row,
-          start: "top 64%",
-          end: "bottom 36%",
-          onEnter: () => {
-            if (!isExpandedRef.current) slideIn("bottom");
-          },
-          onLeave: () => {
-            slideOut("top");
-          },
-          onEnterBack: () => {
-            if (!isExpandedRef.current) slideIn("top");
-          },
-          onLeaveBack: () => {
-            slideOut("bottom");
-          },
-        });
-
-        return () => {
-          trigger.kill();
-          gsap.killTweensOf([overlay, inner]);
-          gsap.set(overlay, { yPercent: -101 });
-          gsap.set(inner, { yPercent: 101 });
-        };
-      });
-
-      return () => mm.revert();
-    },
-    { scope: rowRef, dependencies: [slideIn, slideOut] }
-  );
-
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!canHoverFlow() || !rowRef.current || isExpanded) return;
     const edge = getClosestEdge(e.clientX, e.clientY, rowRef.current.getBoundingClientRect());
@@ -237,12 +187,12 @@ function FlowingMenuRow({
           </button>
         </h3>
 
-        {/* Direction-aware flowing overlay (desktop hover + mobile scroll) */}
+        {/* Desktop direction-aware flowing overlay */}
         <div
           ref={overlayRef}
           data-flowing-overlay
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 block overflow-hidden bg-[#1B1C1E] text-[#F4F3EF]"
+          className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden bg-[#1B1C1E] text-[#F4F3EF] md:block"
           style={{ transform: "translateY(-101%)" }}
         >
           <div
@@ -346,13 +296,6 @@ export function FlowingMenu({ items }: FlowingMenuProps) {
     window.addEventListener("atkay:select-department", handleSelect);
     return () => window.removeEventListener("atkay:select-department", handleSelect);
   }, [items]);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [expandedId]);
 
   if (!items.length) {
     return (
