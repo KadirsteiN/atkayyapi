@@ -8,6 +8,7 @@ gsap.registerPlugin(useGSAP);
 
 interface SplitTextProps {
   text: string;
+  id?: string;
   className?: string;
   as?: "h1" | "h2" | "p";
   delay?: number;
@@ -15,9 +16,10 @@ interface SplitTextProps {
 
 export function SplitText({
   text,
+  id,
   className = "",
   as: Tag = "h1",
-  delay = 0.08,
+  delay = 0.04,
 }: SplitTextProps) {
   const containerRef = useRef<HTMLElement | null>(null);
   const words = text.split(/\s+/).filter(Boolean);
@@ -35,16 +37,16 @@ export function SplitText({
         gsap.set(wordNodes, { yPercent: 0, opacity: 1 });
       });
 
+      // Keep opacity at 1 for immediate SSR/LCP readability; animate only a subtle transform
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           wordNodes,
-          { yPercent: 108, opacity: 0.01 },
+          { yPercent: 32 },
           {
             yPercent: 0,
-            opacity: 1,
-            duration: 0.82,
+            duration: 0.56,
             delay,
-            stagger: 0.045,
+            stagger: 0.03,
             ease: "power3.out",
             clearProps: "transform",
           }
@@ -54,13 +56,12 @@ export function SplitText({
       mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           wordNodes,
-          { yPercent: 80, opacity: 0.01 },
+          { yPercent: 24 },
           {
             yPercent: 0,
-            opacity: 1,
-            duration: 0.52,
-            delay: Math.min(delay, 0.04),
-            stagger: 0.03,
+            duration: 0.38,
+            delay: 0,
+            stagger: 0.02,
             ease: "power3.out",
             clearProps: "transform",
           }
@@ -74,22 +75,18 @@ export function SplitText({
 
   return (
     <Tag
+      id={id}
       ref={containerRef as React.RefObject<never>}
       className={className}
-      aria-label={text}
     >
       {words.map((word, index) => (
         <span
           key={`${word}-${index}`}
           className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]"
-          aria-hidden="true"
         >
-          <span
-            data-split-word
-            className="inline-block will-change-transform"
-          >
+          <span data-split-word className="inline-block will-change-transform">
             {word}
-            {index < words.length - 1 ? "\u00A0" : ""}
+            {index < words.length - 1 ? " " : ""}
           </span>
         </span>
       ))}

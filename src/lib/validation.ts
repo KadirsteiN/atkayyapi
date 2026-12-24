@@ -185,9 +185,12 @@ export function validateSiteContent(input: unknown): SiteContent {
     brands,
     gallery,
     seo: {
-      metaTitle: asString(input.seo.metaTitle, companyName),
-      metaDescription: asString(input.seo.metaDescription),
+      metaTitle: asString(input.seo.seoTitle) || asString(input.seo.metaTitle, companyName),
+      metaDescription: asString(input.seo.seoDescription) || asString(input.seo.metaDescription),
       siteUrl: validateUrlOrEmpty(input.seo.siteUrl),
+      seoTitle: asString(input.seo.seoTitle) || asString(input.seo.metaTitle),
+      seoDescription: asString(input.seo.seoDescription) || asString(input.seo.metaDescription),
+      googleSiteVerification: asString(input.seo.googleSiteVerification),
     },
     updatedAt: new Date().toISOString(),
   };

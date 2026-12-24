@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { getContent } from "@/lib/content";
+import { getResolvedSeo } from "@/lib/seo";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -26,35 +27,53 @@ const jetBrainsMono = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getContent();
-  const baseUrl = content.seo.siteUrl || "https://atkayyapi.com.tr";
+  const { title, description, googleSiteVerification, siteUrl } = getResolvedSeo(content);
+  const companyName = content.general.companyName || "Atkay Yapı";
 
   return {
-    title: content.seo.metaTitle || `${content.general.companyName} — ${content.general.tagline}`,
-    description: content.seo.metaDescription,
-    metadataBase: (() => {
-      try {
-        return new URL(baseUrl);
-      } catch {
-        return new URL("https://atkayyapi.com.tr");
-      }
-    })(),
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    alternates: {
+      canonical: "/",
+    },
     keywords: [
       "Atkay Yapı",
       "Darıca yapı market",
       "Kocaeli yapı market",
       "Gebze yapı market",
+      "Çayırova yapı market",
       "inşaat malzemeleri Darıca",
       "hırdavat Darıca",
       "boya izolasyon Kocaeli",
       "tesisat elektrik malzemeleri",
+      "yapı kimyasalları Darıca",
     ],
     openGraph: {
-      title: content.seo.metaTitle,
-      description: content.seo.metaDescription,
+      title,
+      description,
+      url: siteUrl,
+      siteName: companyName,
       locale: "tr_TR",
       type: "website",
-      siteName: content.general.companyName,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${companyName} — Darıca Yapı Market ve Tedarik`,
+        },
+      ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/opengraph-image"],
+    },
+    verification: googleSiteVerification
+      ? { google: googleSiteVerification }
+      : undefined,
     robots: {
       index: true,
       follow: true,

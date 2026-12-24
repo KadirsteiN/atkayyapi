@@ -600,6 +600,128 @@ export function AdminDashboard({ initialContent, storageMode }: AdminDashboardPr
                 ))}
               </div>
             </section>
+
+            {/* SEO & Search Appearance */}
+            <section className="rounded-[8px] border border-[#DCDAD3] bg-[#FAF9F6] p-6 space-y-5">
+              <div>
+                <h2 className="font-display text-lg font-medium">SEO ve arama görünümü</h2>
+                <p className="mt-1 text-sm text-[#6E7175]">
+                  Google ve sosyal medya paylaşımlarında görünen başlık, açıklama ve doğrulama ayarları
+                </p>
+              </div>
+
+              {(() => {
+                const currentTitle = content.seo.seoTitle ?? content.seo.metaTitle ?? "";
+                const currentDesc = content.seo.seoDescription ?? content.seo.metaDescription ?? "";
+                const previewDomain = (content.seo.siteUrl || "https://atkayyapi.com").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+                const titleOk = currentTitle.length >= 50 && currentTitle.length <= 60;
+                const descOk = currentDesc.length >= 140 && currentDesc.length <= 155;
+
+                return (
+                  <>
+                    <div>
+                      <div className="mb-1.5 flex items-center justify-between gap-3">
+                        <label className="text-[13px] font-medium text-[#161719]">
+                          SEO başlığı
+                        </label>
+                        <span
+                          className={`font-mono text-[11px] tabular-nums ${
+                            titleOk ? "text-[#16A34A]" : "text-[#6E7175]"
+                          }`}
+                        >
+                          {currentTitle.length} karakter (önerilen: 50–60)
+                        </span>
+                      </div>
+                      <input
+                        className={inputClass}
+                        value={currentTitle}
+                        onChange={(e) =>
+                          update((prev) => ({
+                            ...prev,
+                            seo: {
+                              ...prev.seo,
+                              seoTitle: e.target.value,
+                              metaTitle: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Atkay Yapı | Darıca Yapı Market, Hırdavat ve İnşaat Malzemeleri"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="mb-1.5 flex items-center justify-between gap-3">
+                        <label className="text-[13px] font-medium text-[#161719]">
+                          SEO açıklaması
+                        </label>
+                        <span
+                          className={`font-mono text-[11px] tabular-nums ${
+                            descOk ? "text-[#16A34A]" : "text-[#6E7175]"
+                          }`}
+                        >
+                          {currentDesc.length} karakter (önerilen: 140–155)
+                        </span>
+                      </div>
+                      <textarea
+                        rows={3}
+                        className={textareaClass}
+                        value={currentDesc}
+                        onChange={(e) =>
+                          update((prev) => ({
+                            ...prev,
+                            seo: {
+                              ...prev.seo,
+                              seoDescription: e.target.value,
+                              metaDescription: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Darıca ve Gebze bölgesinin yapı marketi Atkay Yapı..."
+                      />
+                    </div>
+
+                    {/* Google Search Preview */}
+                    <div className="rounded-[6px] border border-[#DCDAD3] bg-[#F4F3EF] p-4">
+                      <p className="font-mono text-[11px] text-[#6E7175]">
+                        Google arama önizlemesi
+                      </p>
+                      <div className="mt-2.5 space-y-1">
+                        <p className="font-mono text-xs text-[#4F5256]">{previewDomain}</p>
+                        <p className="text-[17px] font-medium leading-snug text-[#1A0DAB]">
+                          {currentTitle || "Atkay Yapı | Darıca Yapı Market"}
+                        </p>
+                        <p className="line-clamp-2 text-[13px] leading-relaxed text-[#4F5256]">
+                          {currentDesc || "Darıca ve Gebze bölgesinde yapı market ve tedarik merkezi."}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={labelClass}>
+                        Google doğrulama kodu (Search Console, opsiyonel)
+                      </label>
+                      <input
+                        className={`${inputClass} font-mono text-xs`}
+                        value={content.seo.googleSiteVerification ?? ""}
+                        onChange={(e) =>
+                          update((prev) => ({
+                            ...prev,
+                            seo: {
+                              ...prev.seo,
+                              googleSiteVerification: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Örn. AbCdEf123456..."
+                      />
+                      <p className="mt-1.5 font-mono text-[11px] text-[#6E7175]">
+                        Doluysa ana sayfa head bölümüne google-site-verification meta etiketi eklenir
+                      </p>
+                    </div>
+                  </>
+                );
+              })()}
+            </section>
           </div>
         ) : null}
 

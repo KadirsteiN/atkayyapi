@@ -98,6 +98,9 @@ export interface SiteContent {
     metaTitle: string;
     metaDescription: string;
     siteUrl: string;
+    seoTitle?: string;
+    seoDescription?: string;
+    googleSiteVerification?: string;
   };
   updatedAt: string;
 }

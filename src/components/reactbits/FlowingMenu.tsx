@@ -53,7 +53,10 @@ function DepartmentThumb({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={imageUrl}
-      alt={title}
+      alt={title ? `${title} — Atkay Yapı Darıca Reyonu` : ""}
+      width={320}
+      height={200}
+      loading="lazy"
       onError={() => setErrored(true)}
       className={`h-full w-full object-cover ${className}`}
     />
@@ -191,46 +194,48 @@ function FlowingMenuRow({
         className="relative overflow-hidden bg-[#F4F3EF]"
       >
         {/* Base clickable row */}
-        <button
-          type="button"
-          onClick={handleClick}
-          aria-expanded={isExpanded}
-          className="relative z-10 flex w-full items-center justify-between gap-4 px-4 py-6 text-left transition-colors duration-200 md:px-6 md:py-8 cursor-pointer"
-        >
-          <div className="flex min-w-0 items-baseline gap-4 md:gap-8">
-            <span className="font-mono text-[13px] tabular-nums text-[#6E7175] shrink-0">
-              {item.code}
-            </span>
-            <div className="min-w-0">
-              <span className="block font-display text-xl font-medium tracking-[-0.02em] text-[#161719] md:text-3xl">
-                {item.title}
+        <h3 className="m-0">
+          <button
+            type="button"
+            onClick={handleClick}
+            aria-expanded={isExpanded}
+            className="relative z-10 flex w-full items-center justify-between gap-4 px-4 py-6 text-left transition-colors duration-200 md:px-6 md:py-8 cursor-pointer"
+          >
+            <div className="flex min-w-0 items-baseline gap-4 md:gap-8">
+              <span className="font-mono text-[13px] tabular-nums text-[#6E7175] shrink-0">
+                {item.code}
               </span>
-              <span className="mt-1 hidden text-sm text-[#4F5256] lg:block">
-                {item.summary}
+              <div className="min-w-0">
+                <span className="block font-display text-xl font-medium tracking-[-0.02em] text-[#161719] md:text-3xl">
+                  {item.title}
+                </span>
+                <span className="mt-1 hidden text-sm text-[#4F5256] lg:block">
+                  {item.summary}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-4 md:gap-6">
+              <span className="hidden font-mono text-xs tabular-nums text-[#6E7175] sm:inline">
+                {item.tags.length} alt grup
+              </span>
+              <span
+                className={`flex h-9 w-9 items-center justify-center rounded-[6px] border transition-colors duration-200 ${
+                  isExpanded
+                    ? "border-[#1B1C1E] bg-[#1B1C1E] text-[#F4F3EF]"
+                    : "border-[#DCDAD3] bg-[#FAF9F6] text-[#161719]"
+                }`}
+                aria-hidden="true"
+              >
+                {isExpanded ? (
+                  <Minus className="h-4 w-4" strokeWidth={1.5} />
+                ) : (
+                  <Plus className="h-4 w-4" strokeWidth={1.5} />
+                )}
               </span>
             </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-4 md:gap-6">
-            <span className="hidden font-mono text-xs tabular-nums text-[#6E7175] sm:inline">
-              {item.tags.length} alt grup
-            </span>
-            <span
-              className={`flex h-9 w-9 items-center justify-center rounded-[6px] border transition-colors duration-200 ${
-                isExpanded
-                  ? "border-[#1B1C1E] bg-[#1B1C1E] text-[#F4F3EF]"
-                  : "border-[#DCDAD3] bg-[#FAF9F6] text-[#161719]"
-              }`}
-              aria-hidden="true"
-            >
-              {isExpanded ? (
-                <Minus className="h-4 w-4" strokeWidth={1.5} />
-              ) : (
-                <Plus className="h-4 w-4" strokeWidth={1.5} />
-              )}
-            </span>
-          </div>
-        </button>
+          </button>
+        </h3>
 
         {/* Direction-aware flowing overlay (desktop hover + mobile scroll) */}
         <div
@@ -278,43 +283,50 @@ function FlowingMenuRow({
         </div>
       </div>
 
-      {/* Pinned detail panel (desktop click + mobile accordion) */}
-      {isExpanded && (
-        <div className="border-t border-[#DCDAD3] bg-[#FAF9F6] px-4 py-6 md:px-6 md:py-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-4 lg:col-span-3">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#DCDAD3] bg-[#ECEAE3]">
-                <DepartmentThumb
-                  imageUrl={item.imageUrl}
-                  title={item.title}
-                  code={item.code}
-                />
+      {/* Pinned detail panel (always rendered in SSR HTML for crawlers) */}
+      <div
+        aria-hidden={!isExpanded}
+        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+          isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-[#DCDAD3] bg-[#FAF9F6] px-4 py-6 md:px-6 md:py-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
+              <div className="md:col-span-4 lg:col-span-3">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#DCDAD3] bg-[#ECEAE3]">
+                  <DepartmentThumb
+                    imageUrl={item.imageUrl}
+                    title={item.title}
+                    code={item.code}
+                  />
+                </div>
               </div>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs tabular-nums text-[#B84714]">
-                  Reyon {item.code}
-                </span>
-                <span className="h-px flex-1 bg-[#DCDAD3]" />
-              </div>
-              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4F5256]">
-                {item.summary}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-[4px] border border-[#DCDAD3] bg-[#F4F3EF] px-3 py-1.5 text-[13px] text-[#161719]"
-                  >
-                    {tag}
+              <div className="md:col-span-8 lg:col-span-9">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs tabular-nums text-[#B84714]">
+                    Reyon {item.code}
                   </span>
-                ))}
+                  <span className="h-px flex-1 bg-[#DCDAD3]" />
+                </div>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4F5256]">
+                  {item.summary}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {item.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-[4px] border border-[#DCDAD3] bg-[#F4F3EF] px-3 py-1.5 text-[13px] text-[#161719]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

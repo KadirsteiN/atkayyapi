@@ -7,7 +7,13 @@ interface LogoLoopProps {
   brands: BrandItem[];
 }
 
-function BrandTile({ brand }: { brand: BrandItem }) {
+function BrandTile({
+  brand,
+  isDuplicate = false,
+}: {
+  brand: BrandItem;
+  isDuplicate?: boolean;
+}) {
   const [imgError, setImgError] = useState(false);
 
   if (brand.logoUrl && !imgError) {
@@ -19,7 +25,10 @@ function BrandTile({ brand }: { brand: BrandItem }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={brand.logoUrl}
-          alt={brand.name}
+          alt={isDuplicate ? "" : `${brand.name} — Atkay Yapı Darıca Referans Markası`}
+          width={144}
+          height={36}
+          loading="lazy"
           onError={() => setImgError(true)}
           className="max-h-9 w-full object-contain grayscale opacity-75 transition-[filter,opacity] duration-200 group-hover:grayscale-0 group-hover:opacity-100"
         />
@@ -48,8 +57,6 @@ export function LogoLoop({ brands }: LogoLoopProps) {
     return null;
   }
 
-  const marqueeBrands = [...brands, ...brands];
-
   return (
     <div className="w-full">
       {!showAllGrid ? (
@@ -68,15 +75,27 @@ export function LogoLoop({ brands }: LogoLoopProps) {
           />
 
           <div className="logo-loop-track gap-4 pr-4">
-            {marqueeBrands.map((brand, idx) => (
-              <BrandTile key={`${brand.id}-${idx}`} brand={brand} />
-            ))}
+            {/* Primary semantic brand list */}
+            <ul className="flex shrink-0 items-center gap-4">
+              {brands.map((brand) => (
+                <li key={brand.id} className="shrink-0">
+                  <BrandTile brand={brand} />
+                </li>
+              ))}
+            </ul>
+
+            {/* Visual clone hidden from crawlers and screen readers */}
+            <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+              {brands.map((brand) => (
+                <BrandTile key={`dup-${brand.id}`} brand={brand} isDuplicate />
+              ))}
+            </div>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {brands.map((brand) => (
-            <div
+            <li
               key={brand.id}
               className="flex h-16 items-center justify-center rounded-[6px] border border-[#DCDAD3] bg-[#FAF9F6] px-4"
             >
@@ -84,7 +103,10 @@ export function LogoLoop({ brands }: LogoLoopProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={brand.logoUrl}
-                  alt={brand.name}
+                  alt={`${brand.name} — Atkay Yapı Darıca Referans Markası`}
+                  width={144}
+                  height={36}
+                  loading="lazy"
                   className="max-h-9 w-full object-contain grayscale opacity-85"
                 />
               ) : (
@@ -99,9 +121,9 @@ export function LogoLoop({ brands }: LogoLoopProps) {
                   ) : null}
                 </div>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#DCDAD3] pt-4">

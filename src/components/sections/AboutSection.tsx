@@ -9,12 +9,14 @@ interface AboutSectionProps {
 
 export function AboutSection({ about }: AboutSectionProps) {
   return (
-    <section id="hakkimizda" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
+    <section id="hakkimizda" aria-labelledby="hakkimizda-heading" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
       <div className="mx-auto max-w-[1440px] px-4 py-20 md:px-6 md:py-24 lg:px-8">
         <div className="flex items-center gap-3 font-mono text-xs text-[#6E7175]">
           <span className="tabular-nums text-[#B84714]">01</span>
           <span className="h-px w-8 bg-[#DCDAD3]" aria-hidden="true" />
-          <span>{about.title}</span>
+          <h2 id="hakkimizda-heading" className="font-mono text-xs font-normal text-[#6E7175]">
+            {about.title}
+          </h2>
         </div>
 
         <div className="mt-8 max-w-4xl">
@@ -39,9 +41,9 @@ export function AboutSection({ about }: AboutSectionProps) {
                   {idx === 0 ? "Bireysel" : "Profesyonel"}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-2xl font-medium tracking-[-0.02em] text-[#161719]">
+              <h3 className="mt-3 font-display text-2xl font-medium tracking-[-0.02em] text-[#161719]">
                 {block.title}
-              </h2>
+              </h3>
               <p className="mt-3 max-w-lg text-[15px] leading-[1.6] text-[#4F5256]">
                 {block.description}
               </p>

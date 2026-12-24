@@ -1,6 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 
+function withNoIndex(response: NextResponse): NextResponse {
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const method = request.method.toUpperCase();
@@ -8,19 +13,19 @@ export async function middleware(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const authenticated = await verifySessionToken(token);
 
-  // Protect admin pages
+  // Protect admin pages and always mark noindex
   if (pathname.startsWith("/admin")) {
     if (pathname === "/admin/login") {
       if (authenticated) {
-        return NextResponse.redirect(new URL("/admin", request.url));
+        return withNoIndex(NextResponse.redirect(new URL("/admin", request.url)));
       }
-      return NextResponse.next();
+      return withNoIndex(NextResponse.next());
     }
 
     if (!authenticated) {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
+      return withNoIndex(NextResponse.redirect(new URL("/admin/login", request.url)));
     }
-    return NextResponse.next();
+    return withNoIndex(NextResponse.next());
   }
 
   // Protect upload endpoint

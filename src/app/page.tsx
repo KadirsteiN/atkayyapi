@@ -1,4 +1,5 @@
 import { getContent } from "@/lib/content";
+import { buildHardwareStoreJsonLd, getSiteUrl } from "@/lib/seo";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Noise } from "@/components/reactbits/Noise";
 import { Header } from "@/components/sections/Header";
@@ -12,55 +13,10 @@ import { MobileActionBar } from "@/components/sections/MobileActionBar";
 
 export const dynamic = "force-dynamic";
 
-const SCHEMA_DAY_MAP: Record<number, string> = {
-  1: "Monday",
-  2: "Tuesday",
-  3: "Wednesday",
-  4: "Thursday",
-  5: "Friday",
-  6: "Saturday",
-  7: "Sunday",
-};
-
 export default async function HomePage() {
   const content = await getContent();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "HardwareStore",
-    name: content.general.companyName,
-    description: content.seo.metaDescription,
-    url: content.seo.siteUrl || undefined,
-    telephone: content.general.phoneLandline || content.general.phoneMobile,
-    email: content.general.email || undefined,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: content.general.address,
-      addressLocality: content.general.district,
-      addressRegion: content.general.city,
-      postalCode: content.general.postalCode,
-      addressCountry: "TR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: content.general.latitude,
-      longitude: content.general.longitude,
-    },
-    areaServed: [
-      { "@type": "City", name: "Darıca" },
-      { "@type": "City", name: "Gebze" },
-      { "@type": "City", name: "Çayırova" },
-      { "@type": "AdministrativeArea", name: "Kocaeli" },
-    ],
-    openingHoursSpecification: content.general.workingHours
-      .filter((item) => !item.closed)
-      .map((item) => ({
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: SCHEMA_DAY_MAP[item.dayIndex] ?? "Monday",
-        opens: item.open,
-        closes: item.close,
-      })),
-  };
+  const siteUrl = getSiteUrl(content.seo.siteUrl);
+  const jsonLd = buildHardwareStoreJsonLd(content, siteUrl);
 
   return (
     <SmoothScroll>

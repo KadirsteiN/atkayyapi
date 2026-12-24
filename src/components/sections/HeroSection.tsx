@@ -46,7 +46,7 @@ export function HeroSection({ hero, general }: HeroSectionProps) {
     general.accessNotes[0] || `${general.district} / ${general.city} doğrudan mağaza teslimatı`;
 
   return (
-    <section id="ust" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
+    <section id="ust" aria-labelledby="hero-heading" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
       <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-12 md:px-6 md:pt-10 md:pb-16 lg:px-8 lg:pt-12 lg:pb-20">
         {/* Top utility rail */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCDAD3] pb-5">
@@ -66,6 +66,7 @@ export function HeroSection({ hero, general }: HeroSectionProps) {
         {/* Full-width display headline + asymmetric subhead & CTA row */}
         <div className="pt-10 pb-12 md:pt-14 md:pb-16 lg:pt-16 lg:pb-20">
           <SplitText
+            id="hero-heading"
             text={hero.headline}
             as="h1"
             className="max-w-5xl font-display text-[38px] font-medium leading-[1.03] tracking-[-0.03em] text-[#161719] sm:text-[52px] lg:text-[66px]"

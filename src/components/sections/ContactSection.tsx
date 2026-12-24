@@ -61,7 +61,7 @@ export function ContactSection({ general }: ContactSectionProps) {
   };
 
   return (
-    <section id="iletisim" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
+    <section id="iletisim" aria-labelledby="iletisim-heading" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
       <div className="mx-auto max-w-[1440px] px-4 py-20 md:px-6 md:py-24 lg:px-8">
         <div className="flex items-center gap-3 font-mono text-xs text-[#6E7175]">
           <span className="tabular-nums text-[#B84714]">04</span>
@@ -69,7 +69,7 @@ export function ContactSection({ general }: ContactSectionProps) {
           <span>İletişim ve ulaşım</span>
         </div>
 
-        <h2 className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#161719] md:text-[40px]">
+        <h2 id="iletisim-heading" className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#161719] md:text-[40px]">
           Mağazamızı ziyaret edin
         </h2>
 

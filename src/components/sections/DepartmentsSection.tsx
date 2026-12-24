@@ -11,7 +11,7 @@ export function DepartmentsSection({ departments }: DepartmentsSectionProps) {
     .sort((a, b) => a.order - b.order);
 
   return (
-    <section id="reyonlar" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
+    <section id="reyonlar" aria-labelledby="reyonlar-heading" className="border-b border-[#DCDAD3] bg-[#F4F3EF]">
       <div className="mx-auto max-w-[1440px] px-4 py-20 md:px-6 md:py-24 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -20,7 +20,7 @@ export function DepartmentsSection({ departments }: DepartmentsSectionProps) {
               <span className="h-px w-8 bg-[#DCDAD3]" aria-hidden="true" />
               <span>Reyonlar ve ürün grupları</span>
             </div>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#161719] md:text-[40px]">
+            <h2 id="reyonlar-heading" className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#161719] md:text-[40px]">
               Mağazamızda yer alan ana reyonlar
             </h2>
           </div>

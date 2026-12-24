@@ -26,7 +26,10 @@ export function Footer({ general }: FooterProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={general.logoUrl}
-                    alt={general.companyName}
+                    alt={`${general.companyName} — Darıca Yapı Market Logosu`}
+                    width={36}
+                    height={36}
+                    loading="lazy"
                     className="h-full w-full object-contain"
                   />
                 </span>

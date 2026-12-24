@@ -101,3 +101,35 @@ export function formatWhatsAppHref(number: string, message: string): string {
   const encoded = encodeURIComponent(message || "");
   return `https://wa.me/${cleanNumber}${encoded ? `?text=${encoded}` : ""}`;
 }
+
+export interface SchemaOpeningHoursSpecification {
+  "@type": "OpeningHoursSpecification";
+  dayOfWeek: string;
+  opens: string;
+  closes: string;
+}
+
+const SCHEMA_DAY_MAP: Record<number, string> = {
+  1: "Monday",
+  2: "Tuesday",
+  3: "Wednesday",
+  4: "Thursday",
+  5: "Friday",
+  6: "Saturday",
+  7: "Sunday",
+};
+
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export function buildOpeningHoursSpecification(
+  workingHours: WorkingHourItem[]
+): SchemaOpeningHoursSpecification[] {
+  return workingHours
+    .filter((item) => !item.closed && TIME_RE.test(item.open) && TIME_RE.test(item.close))
+    .map((item) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: SCHEMA_DAY_MAP[item.dayIndex] ?? "Monday",
+      opens: item.open,
+      closes: item.close,
+    }));
+}

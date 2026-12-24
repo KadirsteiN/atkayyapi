@@ -62,7 +62,9 @@ export function Header({ general }: HeaderProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={general.logoUrl}
-                    alt={general.companyName}
+                    alt={`${general.companyName} — Darıca Yapı Market Logosu`}
+                    width={40}
+                    height={40}
                     onError={() => setLogoError(true)}
                     className="h-10 w-10 shrink-0 object-contain"
                   />
@@ -149,7 +151,9 @@ export function Header({ general }: HeaderProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={general.logoUrl}
-                    alt={general.companyName}
+                    alt={`${general.companyName} — Darıca Yapı Market Logosu`}
+                    width={40}
+                    height={40}
                     onError={() => setLogoError(true)}
                     className="h-10 w-10 shrink-0 object-contain"
                   />
