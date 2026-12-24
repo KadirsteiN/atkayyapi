@@ -2,30 +2,72 @@
   "general": {
     "companyName": "Atkay Yapı",
     "tagline": "Yapı Market ve Tedarik",
-    "logoUrl": "",
-    "announcement": "Pazar hariç 08:00–19:00 arası Darıca mağazamızdan doğrudan teslimat ve araçla yükleme hizmeti",
-    "phoneLandline": "0262 655 18 40",
-    "phoneMobile": "0532 418 26 40",
-    "whatsappNumber": "905324182640",
+    "logoUrl": "/images/atkay-logo.png",
+    "announcement": "Pazar hariç 08:00–19:30 arası mağazamızdan doğrudan teslimat ve araçla yükleme hizmeti",
+    "phoneLandline": "0262 653 35 34",
+    "phoneMobile": "0532 574 24 51",
+    "whatsappNumber": "905550244125",
     "whatsappMessage": "Merhaba, Atkay Yapı Darıca mağazanızdan malzeme çeşitliliği hakkında bilgi almak istiyorum.",
-    "email": "bilgi@atkayyapi.com.tr",
-    "address": "Kazım Karabekir Mah. İstasyon Cad. No: 142",
+    "email": "destek@atkayyapi.com",
+    "address": "Emek Mahallesi Fatih Sultan Mehmet Cd. no:70a, 41700 Darıca/Kocaeli",
     "district": "Darıca",
     "city": "Kocaeli",
     "postalCode": "41700",
-    "coordinatesLabel": "40.7739° K, 29.3752° D",
-    "latitude": 40.7739,
-    "longitude": 29.3752,
-    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&destination=40.7739,29.3752",
-    "googleMapsEmbedUrl": "https://www.google.com/maps?q=40.7739,29.3752&z=15&output=embed",
+    "coordinatesLabel": "40.798410° K, 29.36484° D",
+    "latitude": 40.79841,
+    "longitude": 29.36484,
+    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&destination=40.79841,29.36484",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Atkay%20Yap%C4%B1%2040.798345%2C29.367926&hl=tr&z=16&output=embed",
     "workingHours": [
-      { "dayIndex": 1, "day": "Pazartesi", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 2, "day": "Salı", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 3, "day": "Çarşamba", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 4, "day": "Perşembe", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 5, "day": "Cuma", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 6, "day": "Cumartesi", "open": "08:00", "close": "19:00", "closed": false },
-      { "dayIndex": 7, "day": "Pazar", "open": "09:00", "close": "17:00", "closed": true }
+      {
+        "dayIndex": 1,
+        "day": "Pazartesi",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 2,
+        "day": "Salı",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 3,
+        "day": "Çarşamba",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 4,
+        "day": "Perşembe",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 5,
+        "day": "Cuma",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 6,
+        "day": "Cumartesi",
+        "open": "08:00",
+        "close": "19:30",
+        "closed": false
+      },
+      {
+        "dayIndex": 7,
+        "day": "Pazar",
+        "open": "09:00",
+        "close": "17:00",
+        "closed": true
+      }
     ],
     "accessNotes": [
       "Mağaza önü ve yan cephede ticari araçla doğrudan yükleme alanı",
@@ -66,10 +108,34 @@
       ]
     },
     "stats": [
-      { "id": "stat-1", "value": 5000, "suffix": "+", "label": "Ürün çeşidi", "note": "7 ana reyon altında" },
-      { "id": "stat-2", "value": 45, "suffix": "+", "label": "Referans marka", "note": "Yetkili ve düzenli tedarik" },
-      { "id": "stat-3", "value": 7, "suffix": "", "label": "Ana reyon", "note": "Tadilat ve kaba yapı" },
-      { "id": "stat-4", "value": 18, "suffix": "", "label": "Yıllık deneyim", "note": "Kocaeli ve Darıca bölgesi" }
+      {
+        "id": "stat-1",
+        "value": 5000,
+        "suffix": "+",
+        "label": "Ürün çeşidi",
+        "note": "7 ana reyon altında"
+      },
+      {
+        "id": "stat-2",
+        "value": 45,
+        "suffix": "+",
+        "label": "Referans marka",
+        "note": "Yetkili ve düzenli tedarik"
+      },
+      {
+        "id": "stat-3",
+        "value": 7,
+        "suffix": "",
+        "label": "Ana reyon",
+        "note": "Tadilat ve kaba yapı"
+      },
+      {
+        "id": "stat-4",
+        "value": 19,
+        "suffix": "",
+        "label": "Yıllık deneyim",
+        "note": "Kocaeli ve Darıca bölgesi"
+      }
     ]
   },
   "departments": [
@@ -78,7 +144,14 @@
       "code": "01",
       "title": "Boya & İzolasyon",
       "summary": "İç ve dış cephe boyaları, astarlar, ahşap-metal koruyucular ile ısı ve su yalıtım sistemleri",
-      "tags": ["İç Cephe Boyası", "Dış Cephe Boyası", "Su Yalıtımı", "Isı Yalıtım Levhaları", "Rulo ve Fırçalar", "Silikon ve Mastik"],
+      "tags": [
+        "İç Cephe Boyası",
+        "Dış Cephe Boyası",
+        "Su Yalıtımı",
+        "Isı Yalıtım Levhaları",
+        "Rulo ve Fırçalar",
+        "Silikon ve Mastik"
+      ],
       "imageUrl": "/images/dept-boya.svg",
       "active": true,
       "order": 1
@@ -88,7 +161,14 @@
       "code": "02",
       "title": "El Aletleri & Elektrikli Makineler",
       "summary": "Profesyonel şantiye kullanımı ve ev atölyeleri için matkap, kesici, ölçüm ve manuel el aletleri",
-      "tags": ["Akülü Matkap", "Kırıcı Delici", "Avuç Taşlama", "Lazer Ölçüm", "Tornavida ve Anahtar", "Kesici Uçlar"],
+      "tags": [
+        "Akülü Matkap",
+        "Kırıcı Delici",
+        "Avuç Taşlama",
+        "Lazer Ölçüm",
+        "Tornavida ve Anahtar",
+        "Kesici Uçlar"
+      ],
       "imageUrl": "/images/dept-aletler.svg",
       "active": true,
       "order": 2
@@ -98,7 +178,14 @@
       "code": "03",
       "title": "Tesisat & Vitrifiye",
       "summary": "Temiz ve atık su boru sistemleri, armatürler, rezervuar grupları ve banyo bağlantı parçaları",
-      "tags": ["PPRC Boru", "Atık Su Ek Parçaları", "Vana ve Kolektör", "Batarya ve Armatür", "Gömme Rezervuar", "Sifon Grupları"],
+      "tags": [
+        "PPRC Boru",
+        "Atık Su Ek Parçaları",
+        "Vana ve Kolektör",
+        "Batarya ve Armatür",
+        "Gömme Rezervuar",
+        "Sifon Grupları"
+      ],
       "imageUrl": "/images/dept-tesisat.svg",
       "active": true,
       "order": 3
@@ -108,7 +195,14 @@
       "code": "04",
       "title": "Elektrik & Aydınlatma",
       "summary": "Kablo, şalt ekipmanları, anahtar-priz serileri ve iç-dış mekan LED aydınlatma armatürleri",
-      "tags": ["Anahtar ve Priz", "Sigorta ve Pano", "Tesisat Kablosu", "LED Panel", "Projektör", "Kanal ve Buat"],
+      "tags": [
+        "Anahtar ve Priz",
+        "Sigorta ve Pano",
+        "Tesisat Kablosu",
+        "LED Panel",
+        "Projektör",
+        "Kanal ve Buat"
+      ],
       "imageUrl": "/images/dept-elektrik.svg",
       "active": true,
       "order": 4
@@ -118,7 +212,14 @@
       "code": "05",
       "title": "Yapı Kimyasalları & Harçlar",
       "summary": "Seramik yapıştırıcıları, derz dolguları, tamir harçları ve zemin tesviye şapları",
-      "tags": ["Seramik Yapıştırıcı", "Derz Dolgusu", "Tamir Harcı", "Astar ve Brüt Beton", "Kendinden Yayılan Şap", "Kimyasal Ankraj"],
+      "tags": [
+        "Seramik Yapıştırıcı",
+        "Derz Dolgusu",
+        "Tamir Harcı",
+        "Astar ve Brüt Beton",
+        "Kendinden Yayılan Şap",
+        "Kimyasal Ankraj"
+      ],
       "imageUrl": "/images/dept-yapi.svg",
       "active": true,
       "order": 5
@@ -128,7 +229,14 @@
       "code": "06",
       "title": "Hırdavat & Bağlantı Elemanları",
       "summary": "Vida, dübel, civata, kapı kilit sistemleri, menteşe ve iş güvenliği donanımları",
-      "tags": ["Vida ve Civata", "Çelik Dübel", "Kilit ve Barel", "Menteşe ve Kulp", "İş Eldiveni ve Gözlük", "Ölçü ve İşaretleme"],
+      "tags": [
+        "Vida ve Civata",
+        "Çelik Dübel",
+        "Kilit ve Barel",
+        "Menteşe ve Kulp",
+        "İş Eldiveni ve Gözlük",
+        "Ölçü ve İşaretleme"
+      ],
       "imageUrl": "/images/dept-aletler.svg",
       "active": true,
       "order": 6
@@ -138,25 +246,116 @@
       "code": "07",
       "title": "Bahçe & Dış Mekan",
       "summary": "Sulama hortumları, dış cephe temizlik ve bakım gereçleri, el arabası ve bahçe el aletleri",
-      "tags": ["Sulama Sistemleri", "Bahçe Makası", "Kürek ve Çapa", "Dış Mekan Aydınlatma", "Su Deposu Bağlantı", "Branda ve Halat"],
+      "tags": [
+        "Sulama Sistemleri",
+        "Bahçe Makası",
+        "Kürek ve Çapa",
+        "Dış Mekan Aydınlatma",
+        "Su Deposu Bağlantı",
+        "Branda ve Halat"
+      ],
       "imageUrl": "/images/hero-showroom.svg",
       "active": true,
       "order": 7
     }
   ],
   "brands": [
-    { "id": "brand-1", "name": "Bosch", "category": "Elektrikli Aletler", "logoUrl": "", "active": true, "order": 1 },
-    { "id": "brand-2", "name": "Makita", "category": "Elektrikli Aletler", "logoUrl": "", "active": true, "order": 2 },
-    { "id": "brand-3", "name": "Filli Boya", "category": "Boya ve Yalıtım", "logoUrl": "", "active": true, "order": 3 },
-    { "id": "brand-4", "name": "Marshall", "category": "Boya", "logoUrl": "", "active": true, "order": 4 },
-    { "id": "brand-5", "name": "Kale Kilit", "category": "Hırdavat ve Güvenlik", "logoUrl": "", "active": true, "order": 5 },
-    { "id": "brand-6", "name": "Fırat Boru", "category": "Tesisat", "logoUrl": "", "active": true, "order": 6 },
-    { "id": "brand-7", "name": "Viko", "category": "Anahtar ve Priz", "logoUrl": "", "active": true, "order": 7 },
-    { "id": "brand-8", "name": "Schneider Electric", "category": "Şalt ve Otomasyon", "logoUrl": "", "active": true, "order": 8 },
-    { "id": "brand-9", "name": "İzocam", "category": "Isı ve Ses Yalıtımı", "logoUrl": "", "active": true, "order": 9 },
-    { "id": "brand-10", "name": "Weber", "category": "Yapı Kimyasalları", "logoUrl": "", "active": true, "order": 10 },
-    { "id": "brand-11", "name": "Kalekim", "category": "Yapı Kimyasalları", "logoUrl": "", "active": true, "order": 11 },
-    { "id": "brand-12", "name": "Grohe", "category": "Armatür ve Vitrifiye", "logoUrl": "", "active": true, "order": 12 }
+    {
+      "id": "brand-1",
+      "name": "Bosch",
+      "category": "Elektrikli Aletler",
+      "logoUrl": "",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "brand-2",
+      "name": "Makita",
+      "category": "Elektrikli Aletler",
+      "logoUrl": "",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "brand-3",
+      "name": "Filli Boya",
+      "category": "Boya ve Yalıtım",
+      "logoUrl": "",
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "brand-4",
+      "name": "Dyo",
+      "category": "Boya",
+      "logoUrl": "",
+      "active": true,
+      "order": 4
+    },
+    {
+      "id": "brand-5",
+      "name": "Kale Kilit",
+      "category": "Hırdavat ve Güvenlik",
+      "logoUrl": "",
+      "active": true,
+      "order": 5
+    },
+    {
+      "id": "brand-6",
+      "name": "Fırat Boru",
+      "category": "Tesisat",
+      "logoUrl": "",
+      "active": true,
+      "order": 6
+    },
+    {
+      "id": "brand-7",
+      "name": "Viko",
+      "category": "Anahtar ve Priz",
+      "logoUrl": "",
+      "active": true,
+      "order": 7
+    },
+    {
+      "id": "brand-8",
+      "name": "Schneider Electric",
+      "category": "Şalt ve Otomasyon",
+      "logoUrl": "",
+      "active": true,
+      "order": 8
+    },
+    {
+      "id": "brand-9",
+      "name": "İzocam",
+      "category": "Isı ve Ses Yalıtımı",
+      "logoUrl": "",
+      "active": true,
+      "order": 9
+    },
+    {
+      "id": "brand-10",
+      "name": "Weber",
+      "category": "Yapı Kimyasalları",
+      "logoUrl": "",
+      "active": true,
+      "order": 10
+    },
+    {
+      "id": "brand-11",
+      "name": "Myfix",
+      "category": "Yapı Kimyasalları",
+      "logoUrl": "",
+      "active": true,
+      "order": 11
+    },
+    {
+      "id": "brand-12",
+      "name": "Eca",
+      "category": "Armatür ve Vitrifiye",
+      "logoUrl": "",
+      "active": true,
+      "order": 12
+    }
   ],
   "gallery": [
     {
@@ -213,5 +412,5 @@
     "metaDescription": "Darıca, Kocaeli ve Gebze çevresi için boya, el aletleri, tesisat, elektrik, yapı kimyasalları ve hırdavat reyonlarıyla kurumsal yapı market ve tedarik merkezi.",
     "siteUrl": "https://atkayyapi.com.tr"
   },
-  "updatedAt": "2026-12-24T16:00:00.000Z"
+  "updatedAt": "2026-12-24T17:53:05.220Z"
 }
