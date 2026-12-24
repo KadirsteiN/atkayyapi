@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -80,15 +80,14 @@ export function SplitText({
       className={className}
     >
       {words.map((word, index) => (
-        <span
-          key={`${word}-${index}`}
-          className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]"
-        >
-          <span data-split-word className="inline-block will-change-transform">
-            {word}
-            {index < words.length - 1 ? " " : ""}
+        <Fragment key={`${word}-${index}`}>
+          <span className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]">
+            <span data-split-word className="inline-block will-change-transform">
+              {word}
+            </span>
           </span>
-        </span>
+          {index < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </Tag>
   );
