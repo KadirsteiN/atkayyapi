@@ -1,0 +1,42 @@
+<svg viewBox="0 0 600 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="750" fill="#ECEAE3"/>
+  <g stroke="#DCDAD3" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="750"/>
+    <line x1="240" y1="0" x2="240" y2="750"/>
+    <line x1="360" y1="0" x2="360" y2="750"/>
+    <line x1="480" y1="0" x2="480" y2="750"/>
+    <line x1="0" y1="150" x2="600" y2="150"/>
+    <line x1="0" y1="300" x2="600" y2="300"/>
+    <line x1="0" y1="450" x2="600" y2="450"/>
+    <line x1="0" y1="600" x2="600" y2="600"/>
+  </g>
+  <!-- High bay industrial door glow -->
+  <rect x="200" y="88" width="200" height="236" fill="#FAF9F6" stroke="#1B1C1E" stroke-width="2"/>
+  <line x1="200" y1="146" x2="400" y2="146" stroke="#DCDAD3" stroke-width="1.5"/>
+  <line x1="200" y1="206" x2="400" y2="206" stroke="#DCDAD3" stroke-width="1.5"/>
+  <line x1="200" y1="266" x2="400" y2="266" stroke="#DCDAD3" stroke-width="1.5"/>
+  <!-- Loading lane concrete floor -->
+  <polygon points="200,324 400,324 600,750 0,750" fill="#E3E1D9"/>
+  <line x1="300" y1="324" x2="300" y2="750" stroke="#D95D24" stroke-width="2" stroke-dasharray="10 10"/>
+  <!-- Left stacked mortar bags on pallet -->
+  <rect x="52" y="618" width="200" height="24" fill="#1B1C1E"/>
+  <rect x="64" y="574" width="176" height="44" fill="#FAF9F6" stroke="#1B1C1E" stroke-width="1.5"/>
+  <rect x="64" y="530" width="176" height="44" fill="#C4B6A4" stroke="#1B1C1E" stroke-width="1.5"/>
+  <rect x="64" y="486" width="176" height="44" fill="#FAF9F6" stroke="#1B1C1E" stroke-width="1.5"/>
+  <rect x="64" y="442" width="176" height="44" fill="#D95D24"/>
+  <rect x="76" y="398" width="152" height="44" fill="#FAF9F6" stroke="#1B1C1E" stroke-width="1.5"/>
+  <rect x="90" y="354" width="124" height="44" fill="#C4B6A4" stroke="#1B1C1E" stroke-width="1.5"/>
+  <!-- Right masonry blocks on pallet -->
+  <rect x="348" y="618" width="200" height="24" fill="#1B1C1E"/>
+  <g fill="#6E7175" stroke="#1B1C1E" stroke-width="1.2">
+    <rect x="360" y="562" width="84" height="56"/>
+    <rect x="452" y="562" width="84" height="56"/>
+    <rect x="360" y="502" width="84" height="56" fill="#9A9D9F"/>
+    <rect x="452" y="502" width="84" height="56" fill="#9A9D9F"/>
+    <rect x="360" y="442" width="84" height="56"/>
+    <rect x="452" y="442" width="84" height="56"/>
+  </g>
+  <!-- Pallet jack handle cue -->
+  <line x1="152" y1="642" x2="152" y2="698" stroke="#D95D24" stroke-width="4"/>
+  <rect x="128" y="692" width="48" height="10" fill="#1B1C1E"/>
+</svg>

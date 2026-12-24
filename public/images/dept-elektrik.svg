@@ -1,0 +1,37 @@
+<svg viewBox="0 0 600 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="750" fill="#1B1C1E"/>
+  <g stroke="#F4F3EF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="150" y1="0" x2="150" y2="750"/>
+    <line x1="300" y1="0" x2="300" y2="750"/>
+    <line x1="450" y1="0" x2="450" y2="750"/>
+    <line x1="0" y1="150" x2="600" y2="150"/>
+    <line x1="0" y1="300" x2="600" y2="300"/>
+    <line x1="0" y1="450" x2="600" y2="450"/>
+    <line x1="0" y1="600" x2="600" y2="600"/>
+  </g>
+  <!-- Ceiling light track -->
+  <rect x="90" y="72" width="420" height="12" fill="#F4F3EF"/>
+  <!-- Pendant fixture 1 -->
+  <line x1="185" y1="84" x2="185" y2="210" stroke="#F4F3EF" stroke-width="2"/>
+  <path d="M135 270 L185 210 L235 270 Z" fill="#F4F3EF"/>
+  <polygon points="135,270 235,270 300,510 70,510" fill="#F4F3EF" opacity="0.08"/>
+  <!-- Pendant fixture 2 (brick accent) -->
+  <line x1="300" y1="84" x2="300" y2="290" stroke="#D95D24" stroke-width="2"/>
+  <rect x="272" y="290" width="56" height="36" fill="#D95D24"/>
+  <polygon points="272,326 328,326 420,560 180,560" fill="#D95D24" opacity="0.12"/>
+  <!-- Pendant fixture 3 -->
+  <line x1="415" y1="84" x2="415" y2="236" stroke="#F4F3EF" stroke-width="2"/>
+  <circle cx="415" cy="264" r="28" fill="#ECEAE3"/>
+  <!-- Switchgear panel grid -->
+  <rect x="116" y="476" width="368" height="196" fill="#232427" stroke="#F4F3EF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="150" y="512" width="84" height="84" fill="#F4F3EF"/>
+  <rect x="178" y="540" width="28" height="28" fill="#1B1C1E"/>
+  <rect x="258" y="512" width="84" height="84" fill="#F4F3EF"/>
+  <rect x="280" y="534" width="16" height="40" fill="#D95D24"/>
+  <rect x="304" y="534" width="16" height="40" fill="#1B1C1E"/>
+  <rect x="366" y="512" width="84" height="84" fill="#F4F3EF"/>
+  <circle cx="394" cy="554" r="7" fill="#1B1C1E"/>
+  <circle cx="422" cy="554" r="7" fill="#1B1C1E"/>
+  <!-- Cable coil line -->
+  <rect x="150" y="622" width="300" height="18" fill="#D95D24" opacity="0.85"/>
+</svg>

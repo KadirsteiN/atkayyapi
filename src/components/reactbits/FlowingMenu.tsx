@@ -1,0 +1,288 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Plus, Minus } from "lucide-react";
+import type { DepartmentItem } from "@/types/content";
+import { ArchitecturalFallback, getDepartmentVariant } from "@/components/shared/ArchitecturalFallback";
+
+interface FlowingMenuProps {
+  items: DepartmentItem[];
+}
+
+function getClosestEdge(
+  clientX: number,
+  clientY: number,
+  rect: DOMRect
+): "top" | "bottom" {
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const topDist = (x - rect.width / 2) ** 2 + y ** 2;
+  const bottomDist = (x - rect.width / 2) ** 2 + (y - rect.height) ** 2;
+  return topDist < bottomDist ? "top" : "bottom";
+}
+
+function DepartmentThumb({
+  imageUrl,
+  title,
+  code,
+  className = "",
+}: {
+  imageUrl: string;
+  title: string;
+  code: string;
+  className?: string;
+}) {
+  const [errored, setErrored] = useState(false);
+
+  if (!imageUrl || errored) {
+    return (
+      <ArchitecturalFallback
+        variant={getDepartmentVariant(code, title)}
+        label={code}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={imageUrl}
+      alt={title}
+      onError={() => setErrored(true)}
+      className={`h-full w-full object-cover ${className}`}
+    />
+  );
+}
+
+function FlowingMenuRow({
+  item,
+  isExpanded,
+  onToggle,
+}: {
+  item: DepartmentItem;
+  isExpanded: boolean;
+  onToggle: () => void;
+}) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+
+  const canHoverFlow = useCallback(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      window.matchMedia("(min-width: 768px)").matches &&
+      window.matchMedia("(hover: hover)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }, []);
+
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canHoverFlow() || !rowRef.current || !overlayRef.current || !innerRef.current) return;
+    if (isExpanded) return;
+
+    const edge = getClosestEdge(e.clientX, e.clientY, rowRef.current.getBoundingClientRect());
+    gsap.killTweensOf([overlayRef.current, innerRef.current]);
+    gsap
+      .timeline({ defaults: { duration: 0.42, ease: "power3.out" } })
+      .set(overlayRef.current, { yPercent: edge === "top" ? -101 : 101 })
+      .set(innerRef.current, { yPercent: edge === "top" ? 101 : -101 })
+      .to([overlayRef.current, innerRef.current], { yPercent: 0 }, 0);
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canHoverFlow() || !rowRef.current || !overlayRef.current || !innerRef.current) return;
+
+    const edge = getClosestEdge(e.clientX, e.clientY, rowRef.current.getBoundingClientRect());
+    gsap.killTweensOf([overlayRef.current, innerRef.current]);
+    gsap
+      .timeline({ defaults: { duration: 0.36, ease: "power3.out" } })
+      .to(overlayRef.current, { yPercent: edge === "top" ? -101 : 101 }, 0)
+      .to(innerRef.current, { yPercent: edge === "top" ? 101 : -101 }, 0);
+  };
+
+  const handleClick = () => {
+    if (overlayRef.current && innerRef.current) {
+      gsap.killTweensOf([overlayRef.current, innerRef.current]);
+      gsap.set(overlayRef.current, { yPercent: -101 });
+      gsap.set(innerRef.current, { yPercent: 101 });
+    }
+    onToggle();
+  };
+
+  return (
+    <div className="border-b border-[#DCDAD3] first:border-t">
+      <div
+        ref={rowRef}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className="relative overflow-hidden bg-[#F4F3EF]"
+      >
+        {/* Base clickable row */}
+        <button
+          type="button"
+          onClick={handleClick}
+          aria-expanded={isExpanded}
+          className="relative z-10 flex w-full items-center justify-between gap-4 px-4 py-6 text-left transition-colors duration-200 md:px-6 md:py-8 cursor-pointer"
+        >
+          <div className="flex min-w-0 items-baseline gap-4 md:gap-8">
+            <span className="font-mono text-[13px] tabular-nums text-[#6E7175] shrink-0">
+              {item.code}
+            </span>
+            <div className="min-w-0">
+              <span className="block font-display text-xl font-medium tracking-[-0.02em] text-[#161719] md:text-3xl">
+                {item.title}
+              </span>
+              <span className="mt-1 hidden text-sm text-[#4F5256] lg:block">
+                {item.summary}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-4 md:gap-6">
+            <span className="hidden font-mono text-xs tabular-nums text-[#6E7175] sm:inline">
+              {item.tags.length} alt grup
+            </span>
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-[6px] border transition-colors duration-200 ${
+                isExpanded
+                  ? "border-[#1B1C1E] bg-[#1B1C1E] text-[#F4F3EF]"
+                  : "border-[#DCDAD3] bg-[#FAF9F6] text-[#161719]"
+              }`}
+              aria-hidden="true"
+            >
+              {isExpanded ? (
+                <Minus className="h-4 w-4" strokeWidth={1.5} />
+              ) : (
+                <Plus className="h-4 w-4" strokeWidth={1.5} />
+              )}
+            </span>
+          </div>
+        </button>
+
+        {/* Desktop direction-aware flowing overlay */}
+        <div
+          ref={overlayRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden bg-[#1B1C1E] text-[#F4F3EF] md:block"
+          style={{ transform: "translateY(-101%)" }}
+        >
+          <div
+            ref={innerRef}
+            className="flex h-full w-full items-center overflow-hidden"
+            style={{ transform: "translateY(101%)" }}
+          >
+            <div className="flowing-ribbon-track flex items-center gap-10 px-6">
+              {[0, 1].map((dup) => (
+                <div key={dup} className="flex shrink-0 items-center gap-8">
+                  <span className="font-mono text-xs tabular-nums text-[#D95D24]">
+                    {item.code}
+                  </span>
+                  <span className="font-display text-2xl font-medium tracking-[-0.02em] text-[#F4F3EF] whitespace-nowrap">
+                    {item.title}
+                  </span>
+                  <div className="h-14 w-24 shrink-0 overflow-hidden rounded-[4px] border border-[#F4F3EF]/15">
+                    <DepartmentThumb
+                      imageUrl={item.imageUrl}
+                      title={item.title}
+                      code={item.code}
+                    />
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {item.tags.slice(0, 4).map((tag) => (
+                      <span
+                        key={`${dup}-${tag}`}
+                        className="rounded-[4px] border border-[#F4F3EF]/20 px-2.5 py-1 text-xs text-[#E4E2DC] whitespace-nowrap"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Pinned detail panel (desktop click + mobile accordion) */}
+      {isExpanded && (
+        <div className="border-t border-[#DCDAD3] bg-[#FAF9F6] px-4 py-6 md:px-6 md:py-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
+            <div className="md:col-span-4 lg:col-span-3">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[#DCDAD3] bg-[#ECEAE3]">
+                <DepartmentThumb
+                  imageUrl={item.imageUrl}
+                  title={item.title}
+                  code={item.code}
+                />
+              </div>
+            </div>
+            <div className="md:col-span-8 lg:col-span-9">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs tabular-nums text-[#B84714]">
+                  Reyon {item.code}
+                </span>
+                <span className="h-px flex-1 bg-[#DCDAD3]" />
+              </div>
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4F5256]">
+                {item.summary}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-[4px] border border-[#DCDAD3] bg-[#F4F3EF] px-3 py-1.5 text-[13px] text-[#161719]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function FlowingMenu({ items }: FlowingMenuProps) {
+  const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null);
+
+  useEffect(() => {
+    const handleSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const targetId = customEvent.detail;
+      if (typeof targetId === "string" && items.some((item) => item.id === targetId)) {
+        setExpandedId(targetId);
+      }
+    };
+
+    window.addEventListener("atkay:select-department", handleSelect);
+    return () => window.removeEventListener("atkay:select-department", handleSelect);
+  }, [items]);
+
+  if (!items.length) {
+    return (
+      <div className="rounded-[6px] border border-[#DCDAD3] bg-[#FAF9F6] p-8 text-sm text-[#6E7175]">
+        Henüz aktif reyon tanımlanmamış
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full">
+      {items.map((item) => (
+        <FlowingMenuRow
+          key={item.id}
+          item={item}
+          isExpanded={expandedId === item.id}
+          onToggle={() =>
+            setExpandedId((prev) => (prev === item.id ? null : item.id))
+          }
+        />
+      ))}
+    </div>
+  );
+}

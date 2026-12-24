@@ -1,0 +1,79 @@
+<svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#ECEAE3"/>
+  <!-- Architectural grid -->
+  <g stroke="#DCDAD3" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+    <line x1="0" y1="80" x2="800" y2="80"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="280" x2="800" y2="280"/>
+    <line x1="0" y1="380" x2="800" y2="380"/>
+  </g>
+  <!-- Clerestory daylight wash -->
+  <polygon points="180,60 620,60 720,210 80,210" fill="#F4F3EF" opacity="0.72"/>
+  <!-- Perspective ceiling beams -->
+  <g stroke="#1B1C1E" stroke-width="1.5" opacity="0.85">
+    <line x1="0" y1="0" x2="280" y2="140"/>
+    <line x1="800" y1="0" x2="520" y2="140"/>
+    <line x1="280" y1="140" x2="520" y2="140"/>
+    <line x1="200" y1="100" x2="600" y2="100"/>
+    <line x1="120" y1="60" x2="680" y2="60"/>
+    <line x1="280" y1="140" x2="280" y2="300"/>
+    <line x1="520" y1="140" x2="520" y2="300"/>
+    <line x1="280" y1="300" x2="520" y2="300"/>
+  </g>
+  <!-- Far industrial bay door -->
+  <rect x="330" y="196" width="140" height="104" fill="#1B1C1E"/>
+  <rect x="342" y="208" width="116" height="92" fill="#F4F3EF" opacity="0.92"/>
+  <line x1="342" y1="231" x2="458" y2="231" stroke="#DCDAD3" stroke-width="1.5"/>
+  <line x1="342" y1="254" x2="458" y2="254" stroke="#DCDAD3" stroke-width="1.5"/>
+  <line x1="342" y1="277" x2="458" y2="277" stroke="#DCDAD3" stroke-width="1.5"/>
+  <!-- Concrete central floor -->
+  <polygon points="280,300 520,300 800,480 0,480" fill="#E3E1D9"/>
+  <line x1="280" y1="300" x2="0" y2="480" stroke="#1B1C1E" stroke-width="1.5"/>
+  <line x1="520" y1="300" x2="800" y2="480" stroke="#1B1C1E" stroke-width="1.5"/>
+  <line x1="400" y1="300" x2="400" y2="480" stroke="#D95D24" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <!-- Left steel shelving rack -->
+  <polygon points="0,42 250,152 250,318 0,478" fill="#1B1C1E"/>
+  <polygon points="16,82 238,176 238,200 16,132" fill="#F4F3EF" opacity="0.1"/>
+  <polygon points="16,158 238,214 238,236 16,204" fill="#F4F3EF" opacity="0.14"/>
+  <polygon points="16,232 238,252 238,274 16,276" fill="#F4F3EF" opacity="0.12"/>
+  <polygon points="16,308 238,288 238,308 16,356" fill="#F4F3EF" opacity="0.16"/>
+  <!-- Left rack stocked boxes / paint tins -->
+  <rect x="34" y="102" width="44" height="44" fill="#D95D24"/>
+  <rect x="86" y="122" width="38" height="36" fill="#F4F3EF"/>
+  <rect x="132" y="140" width="32" height="28" fill="#6E7175"/>
+  <rect x="34" y="182" width="52" height="46" fill="#F4F3EF"/>
+  <rect x="94" y="196" width="42" height="38" fill="#6E7175"/>
+  <rect x="144" y="206" width="36" height="30" fill="#DCDAD3"/>
+  <rect x="34" y="266" width="58" height="50" fill="#DCDAD3"/>
+  <rect x="100" y="266" width="48" height="42" fill="#D95D24" opacity="0.85"/>
+  <!-- Right steel shelving rack -->
+  <polygon points="800,42 550,152 550,318 800,478" fill="#1B1C1E"/>
+  <polygon points="784,82 562,176 562,200 784,132" fill="#F4F3EF" opacity="0.1"/>
+  <polygon points="784,158 562,214 562,236 784,204" fill="#F4F3EF" opacity="0.14"/>
+  <polygon points="784,232 562,252 562,274 784,276" fill="#F4F3EF" opacity="0.12"/>
+  <polygon points="784,308 562,288 562,308 784,356" fill="#F4F3EF" opacity="0.16"/>
+  <!-- Right rack stocked crates -->
+  <rect x="720" y="102" width="46" height="44" fill="#F4F3EF"/>
+  <rect x="676" y="122" width="36" height="36" fill="#6E7175"/>
+  <rect x="634" y="140" width="34" height="28" fill="#D95D24"/>
+  <rect x="712" y="182" width="54" height="46" fill="#DCDAD3"/>
+  <rect x="660" y="196" width="44" height="38" fill="#F4F3EF"/>
+  <rect x="614" y="206" width="38" height="30" fill="#6E7175"/>
+  <rect x="706" y="266" width="60" height="50" fill="#F4F3EF"/>
+  <rect x="646" y="266" width="50" height="42" fill="#6E7175"/>
+  <!-- Foreground pallet -->
+  <rect x="260" y="388" width="110" height="12" fill="#1B1C1E"/>
+  <rect x="268" y="352" width="44" height="36" fill="#FAF9F6" stroke="#1B1C1E" stroke-width="1.2"/>
+  <rect x="318" y="362" width="44" height="26" fill="#D95D24"/>
+  <!-- Structural framing marks -->
+  <path d="M24 44 L24 24 L44 24" stroke="#D95D24" stroke-width="2"/>
+  <path d="M776 44 L776 24 L756 24" stroke="#1B1C1E" stroke-width="1.5"/>
+  <path d="M24 456 L24 476 L44 476" stroke="#1B1C1E" stroke-width="1.5"/>
+  <path d="M776 456 L776 476 L756 476" stroke="#D95D24" stroke-width="2"/>
+</svg>

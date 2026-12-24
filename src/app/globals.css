@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f3ef;
+  --surface: #faf9f6;
+  --surface-raised: #eceae3;
+  --dark: #1b1c1e;
+  --dark-surface: #232427;
+  --ink: #161719;
+  --ink-secondary: #4f5256;
+  --ink-muted: #6e7175;
+  --border: #dcdad3;
+  --border-dark: rgba(244, 243, 239, 0.14);
+  --accent: #d95d24;
+  --accent-ink: #b84714;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-concrete: #f4f3ef;
+  --color-paper: #faf9f6;
+  --color-chalk: #eceae3;
+  --color-charcoal: #1b1c1e;
+  --color-graphite: #161719;
+  --color-steel: #6e7175;
+  --color-hairline: #dcdad3;
+  --color-brick: #d95d24;
+  --color-brick-ink: #b84714;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(217, 93, 36, 0.2);
+  color: #161719;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* LogoLoop continuous marquee */
+@keyframes atkay-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-loop-track {
+  display: flex;
+  width: max-content;
+  animation: atkay-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.logo-loop-root:hover .logo-loop-track {
+  animation-play-state: paused;
+}
+
+/* FlowingMenu horizontal ribbon ticker */
+@keyframes atkay-ribbon {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.flowing-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: atkay-ribbon 24s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle architectural grid background helper */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 23, 25, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 23, 25, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop-track,
+  .flowing-ribbon-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
