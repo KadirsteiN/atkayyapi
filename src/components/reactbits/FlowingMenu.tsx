@@ -2,9 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { Plus, Minus } from "lucide-react";
 import type { DepartmentItem } from "@/types/content";
 import { ArchitecturalFallback, getDepartmentVariant } from "@/components/shared/ArchitecturalFallback";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface FlowingMenuProps {
   items: DepartmentItem[];
@@ -68,6 +72,39 @@ function FlowingMenuRow({
   const rowRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
+  const isExpandedRef = useRef(isExpanded);
+
+  useEffect(() => {
+    isExpandedRef.current = isExpanded;
+    if (isExpanded && overlayRef.current && innerRef.current) {
+      gsap.killTweensOf([overlayRef.current, innerRef.current]);
+      gsap.set(overlayRef.current, { yPercent: -101 });
+      gsap.set(innerRef.current, { yPercent: 101 });
+    }
+  }, [isExpanded]);
+
+  const slideIn = useCallback((edge: "top" | "bottom") => {
+    const overlay = overlayRef.current;
+    const inner = innerRef.current;
+    if (!overlay || !inner) return;
+    gsap.killTweensOf([overlay, inner]);
+    gsap
+      .timeline({ defaults: { duration: 0.4, ease: "power3.out" } })
+      .set(overlay, { yPercent: edge === "top" ? -101 : 101 })
+      .set(inner, { yPercent: edge === "top" ? 101 : -101 })
+      .to([overlay, inner], { yPercent: 0 }, 0);
+  }, []);
+
+  const slideOut = useCallback((edge: "top" | "bottom") => {
+    const overlay = overlayRef.current;
+    const inner = innerRef.current;
+    if (!overlay || !inner) return;
+    gsap.killTweensOf([overlay, inner]);
+    gsap
+      .timeline({ defaults: { duration: 0.34, ease: "power3.out" } })
+      .to(overlay, { yPercent: edge === "top" ? -101 : 101 }, 0)
+      .to(inner, { yPercent: edge === "top" ? 101 : -101 }, 0);
+  }, []);
 
   const canHoverFlow = useCallback(() => {
     if (typeof window === "undefined") return false;
@@ -78,28 +115,62 @@ function FlowingMenuRow({
     );
   }, []);
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!canHoverFlow() || !rowRef.current || !overlayRef.current || !innerRef.current) return;
-    if (isExpanded) return;
+  useGSAP(
+    () => {
+      const row = rowRef.current;
+      const overlay = overlayRef.current;
+      const inner = innerRef.current;
+      if (!row || !overlay || !inner) return;
 
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(overlay, { yPercent: -101 });
+        gsap.set(inner, { yPercent: 101 });
+      });
+
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        const trigger = ScrollTrigger.create({
+          trigger: row,
+          start: "top 64%",
+          end: "bottom 36%",
+          onEnter: () => {
+            if (!isExpandedRef.current) slideIn("bottom");
+          },
+          onLeave: () => {
+            slideOut("top");
+          },
+          onEnterBack: () => {
+            if (!isExpandedRef.current) slideIn("top");
+          },
+          onLeaveBack: () => {
+            slideOut("bottom");
+          },
+        });
+
+        return () => {
+          trigger.kill();
+          gsap.killTweensOf([overlay, inner]);
+          gsap.set(overlay, { yPercent: -101 });
+          gsap.set(inner, { yPercent: 101 });
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: rowRef, dependencies: [slideIn, slideOut] }
+  );
+
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canHoverFlow() || !rowRef.current || isExpanded) return;
     const edge = getClosestEdge(e.clientX, e.clientY, rowRef.current.getBoundingClientRect());
-    gsap.killTweensOf([overlayRef.current, innerRef.current]);
-    gsap
-      .timeline({ defaults: { duration: 0.42, ease: "power3.out" } })
-      .set(overlayRef.current, { yPercent: edge === "top" ? -101 : 101 })
-      .set(innerRef.current, { yPercent: edge === "top" ? 101 : -101 })
-      .to([overlayRef.current, innerRef.current], { yPercent: 0 }, 0);
+    slideIn(edge);
   };
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!canHoverFlow() || !rowRef.current || !overlayRef.current || !innerRef.current) return;
-
+    if (!canHoverFlow() || !rowRef.current) return;
     const edge = getClosestEdge(e.clientX, e.clientY, rowRef.current.getBoundingClientRect());
-    gsap.killTweensOf([overlayRef.current, innerRef.current]);
-    gsap
-      .timeline({ defaults: { duration: 0.36, ease: "power3.out" } })
-      .to(overlayRef.current, { yPercent: edge === "top" ? -101 : 101 }, 0)
-      .to(innerRef.current, { yPercent: edge === "top" ? 101 : -101 }, 0);
+    slideOut(edge);
   };
 
   const handleClick = () => {
@@ -161,11 +232,12 @@ function FlowingMenuRow({
           </div>
         </button>
 
-        {/* Desktop direction-aware flowing overlay */}
+        {/* Direction-aware flowing overlay (desktop hover + mobile scroll) */}
         <div
           ref={overlayRef}
+          data-flowing-overlay
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 hidden overflow-hidden bg-[#1B1C1E] text-[#F4F3EF] md:block"
+          className="pointer-events-none absolute inset-0 z-20 block overflow-hidden bg-[#1B1C1E] text-[#F4F3EF]"
           style={{ transform: "translateY(-101%)" }}
         >
           <div
@@ -173,16 +245,16 @@ function FlowingMenuRow({
             className="flex h-full w-full items-center overflow-hidden"
             style={{ transform: "translateY(101%)" }}
           >
-            <div className="flowing-ribbon-track flex items-center gap-10 px-6">
+            <div className="flowing-ribbon-track flex items-center gap-8 px-4 md:gap-10 md:px-6">
               {[0, 1].map((dup) => (
-                <div key={dup} className="flex shrink-0 items-center gap-8">
+                <div key={dup} className="flex shrink-0 items-center gap-5 md:gap-8">
                   <span className="font-mono text-xs tabular-nums text-[#D95D24]">
                     {item.code}
                   </span>
-                  <span className="font-display text-2xl font-medium tracking-[-0.02em] text-[#F4F3EF] whitespace-nowrap">
+                  <span className="font-display text-lg font-medium tracking-[-0.02em] text-[#F4F3EF] whitespace-nowrap md:text-2xl">
                     {item.title}
                   </span>
-                  <div className="h-14 w-24 shrink-0 overflow-hidden rounded-[4px] border border-[#F4F3EF]/15">
+                  <div className="h-11 w-16 shrink-0 overflow-hidden rounded-[4px] border border-[#F4F3EF]/15 md:h-14 md:w-24">
                     <DepartmentThumb
                       imageUrl={item.imageUrl}
                       title={item.title}
@@ -248,7 +320,7 @@ function FlowingMenuRow({
 }
 
 export function FlowingMenu({ items }: FlowingMenuProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     const handleSelect = (event: Event) => {
@@ -262,6 +334,13 @@ export function FlowingMenu({ items }: FlowingMenuProps) {
     window.addEventListener("atkay:select-department", handleSelect);
     return () => window.removeEventListener("atkay:select-department", handleSelect);
   }, [items]);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [expandedId]);
 
   if (!items.length) {
     return (

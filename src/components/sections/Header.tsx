@@ -58,13 +58,18 @@ export function Header({ general }: HeaderProps) {
               aria-label={`${general.companyName} ana sayfa`}
             >
               {general.logoUrl && !logoError ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={general.logoUrl}
-                  alt={general.companyName}
-                  onError={() => setLogoError(true)}
-                  className="h-8 w-auto max-w-[160px] object-contain"
-                />
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={general.logoUrl}
+                    alt={general.companyName}
+                    onError={() => setLogoError(true)}
+                    className="h-10 w-10 shrink-0 object-contain"
+                  />
+                  <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em]">
+                    {general.companyName}
+                  </span>
+                </>
               ) : (
                 <>
                   <span
@@ -140,13 +145,18 @@ export function Header({ general }: HeaderProps) {
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#DCDAD3] px-4">
             <span className="flex items-center gap-3 text-[#161719]">
               {general.logoUrl && !logoError ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={general.logoUrl}
-                  alt={general.companyName}
-                  onError={() => setLogoError(true)}
-                  className="h-8 w-auto max-w-[160px] object-contain"
-                />
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={general.logoUrl}
+                    alt={general.companyName}
+                    onError={() => setLogoError(true)}
+                    className="h-10 w-10 shrink-0 object-contain"
+                  />
+                  <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em]">
+                    {general.companyName}
+                  </span>
+                </>
               ) : (
                 <>
                   <span

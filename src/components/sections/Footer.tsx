@@ -21,15 +21,26 @@ export function Footer({ general }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span
-                className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#F4F3EF]"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
-                  <path d="M4 18L10 6H14L20 18H16.2L12 9.4L7.8 18H4Z" fill="#1B1C1E" />
-                  <rect x="9" y="14.5" width="6" height="2.5" fill="#D95D24" />
-                </svg>
-              </span>
+              {general.logoUrl ? (
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[#FAF9F6] p-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={general.logoUrl}
+                    alt={general.companyName}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              ) : (
+                <span
+                  className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#F4F3EF]"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                    <path d="M4 18L10 6H14L20 18H16.2L12 9.4L7.8 18H4Z" fill="#1B1C1E" />
+                    <rect x="9" y="14.5" width="6" height="2.5" fill="#D95D24" />
+                  </svg>
+                </span>
+              )}
               <span className="font-display text-lg font-semibold tracking-[-0.02em]">
                 {general.companyName}
               </span>

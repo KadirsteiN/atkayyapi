@@ -116,12 +116,21 @@ export function AdminDashboard({ initialContent, storageMode }: AdminDashboardPr
       <header className="sticky top-0 z-30 border-b border-[#DCDAD3] bg-[#FAF9F6]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B1C1E]">
-              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
-                <path d="M4 18L10 6H14L20 18H16.2L12 9.4L7.8 18H4Z" fill="#F4F3EF" />
-                <rect x="9" y="14.5" width="6" height="2.5" fill="#D95D24" />
-              </svg>
-            </span>
+            {content.general.logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={content.general.logoUrl}
+                alt={content.general.companyName}
+                className="h-8 w-8 shrink-0 object-contain"
+              />
+            ) : (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B1C1E]">
+                <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
+                  <path d="M4 18L10 6H14L20 18H16.2L12 9.4L7.8 18H4Z" fill="#F4F3EF" />
+                  <rect x="9" y="14.5" width="6" height="2.5" fill="#D95D24" />
+                </svg>
+              </span>
+            )}
             <div className="min-w-0">
               <p className="truncate font-display text-[15px] font-semibold leading-none">
                 {content.general.companyName} Yönetim
